@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>París & Disneyland 2026–2027 | Planificador y Presupuesto</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO (TEMÁTICA PARÍS NOCTURNO + MAGIA DISNEYLAND)
+       ========================================================================== */
+    :root {
+      --navy-deep: #0f172a;
+      --paris-blue: #1e293b;
+      --royal-disney: #1d4ed8;
+      --disney-indigo: #312e81;
+      --champagne-gold: #d4af37;
+      --gold-light: #fef3c7;
+      --gold-border: #f59e0b;
+      --rose-paris: #e11d48;
+      --rose-soft: #ffe4e6;
+      --bg-ivory: #f8fafc;
+      --card-white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --excel-grid: #cbd5e1;
+      --excel-header: #f1f5f9;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --pending-bg: #fef3c7;
+      --pending-text: #92400e;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO PRINCIPAL (HERO PARÍS & DISNEY)
+       ========================================================================== */
+    .hero-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--disney-indigo) 55%, #3b2d5e 100%);
+      color: #ffffff;
+      padding: 22px 20px 0 20px;
+      border-bottom: 3px solid var(--champagne-gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "✨ 🗼 🏰 ✈️ ✨";
+      position: absolute;
+      right: 24px;
+      top: 18px;
+      font-size: 1.4rem;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .title-block h1 span.gold {
+      color: var(--champagne-gold);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .status-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .save-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fef08a;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rate-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .rate-box input {
+      width: 64px;
+      background: #ffffff;
+      color: var(--navy-deep);
+      border: none;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quick-converter-box {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #fef9c3;
+    }
+
+    .quick-converter-box input {
+      width: 72px;
+      background: #ffffff;
+      color: var(--navy-deep);
+      border: none;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .quick-converter-result {
+      font-weight: 800;
+      color: #4ade80;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       PESTAÑAS ESTILO EXCEL (TABS)
+       ========================================================================== */
+    .excel-tabs-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-top: 6px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: none;
+      padding: 11px 18px;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-ivory);
+      color: var(--navy-deep);
+      border-color: var(--champagne-gold);
+      border-top: 3px solid var(--champagne-gold);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y VISTAS
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 22px auto 0 auto;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       TARJETAS KPI Y RESUMEN FINANCIERO
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card-white);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.gold-accent { border-top: 4px solid var(--champagne-gold); }
+    .kpi-card.blue-accent { border-top: 4px solid var(--royal-disney); }
+    .kpi-card.rose-accent { border-top: 4px solid var(--rose-paris); }
+    .kpi-card.green-accent { border-top: 4px solid #16a34a; }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin: 6px 0 2px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECCIONES Y TARJETAS DE INFORMACIÓN
+       ========================================================================== */
+    .section-card {
+      background: var(--card-white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Botones */
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy-deep);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e293b; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b48a1e);
+      color: #ffffff;
+    }
+    .btn-gold:hover { filter: brightness(1.05); }
+
+    .btn-disney {
+      background: var(--royal-disney);
+      color: #ffffff;
+    }
+    .btn-disney:hover { background: #1e40af; }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border-light);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    /* ==========================================================================
+       TARJETAS DE VUELOS Y HOSPEDAJE (EDITABLES)
+       ========================================================================== */
+    .cards-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .booking-card {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .booking-card-header {
+      background: linear-gradient(90deg, var(--navy-deep), var(--paris-blue));
+      color: #ffffff;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .booking-card-header.disney-theme {
+      background: linear-gradient(90deg, #1e3a8a, #312e81);
+      border-bottom: 2px solid var(--champagne-gold);
+    }
+
+    .booking-card-body {
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .editable-field {
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: background 0.15s;
+      cursor: text;
+    }
+
+    .editable-field:hover, .editable-field:focus {
+      background: #fef9c3;
+      outline: none;
+      border-bottom-color: var(--gold-border);
+    }
+
+    .flight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 10px;
+    }
+    .flight-row:last-child { border-bottom: none; }
+
+    .flight-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       TABLA ESTILO EXCEL (PRESUPUESTO)
+       ========================================================================== */
+    .excel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      border: 1px solid var(--excel-grid);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-group select, .filter-group input {
+      padding: 7px 10px;
+      border: 1px solid var(--excel-grid);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+
+    .excel-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--excel-grid);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    table.excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 980px;
+    }
+
+    table.excel-table th {
+      background: var(--excel-header);
+      color: var(--navy-deep);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 8px;
+      border: 1px solid var(--excel-grid);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+
+    table.excel-table td {
+      border: 1px solid var(--excel-grid);
+      padding: 4px 6px;
+      vertical-align: middle;
+    }
+
+    table.excel-table tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    table.excel-table input[type="text"],
+    table.excel-table input[type="number"],
+    table.excel-table select {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 5px 6px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      color: var(--text-main);
+      border-radius: 4px;
+    }
+
+    table.excel-table input:focus,
+    table.excel-table select:focus {
+      background: #fefce8;
+      border-color: var(--gold-border);
+      outline: none;
+    }
+
+    table.excel-table input.num-input {
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cell-readonly {
+      text-align: right;
+      font-weight: 600;
+      padding: 6px 8px !important;
+      background: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .status-select-pagado {
+      background-color: var(--success-bg) !important;
+      color: var(--success-text) !important;
+      font-weight: 700;
+    }
+
+    .status-select-pendiente {
+      background-color: var(--pending-bg) !important;
+      color: var(--pending-text) !important;
+      font-weight: 700;
+    }
+
+    table.excel-table tfoot td {
+      background: var(--navy-deep);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 8px;
+      border: 1px solid var(--navy-deep);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.excel-table tfoot td:first-child {
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       ITINERARIO DÍA POR DÍA & RUTAS DE TREN/BUS
+       ========================================================================== */
+    .day-card {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-header {
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #f8fafc, #f1f5f9);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-header.disney-day {
+      background: linear-gradient(90deg, #eff6ff, #e0e7ff);
+      border-left: 5px solid var(--royal-disney);
+    }
+
+    .day-header.paris-day {
+      border-left: 5px solid var(--champagne-gold);
+    }
+
+    .day-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .day-date-badge {
+      background: var(--navy-deep);
+      color: var(--champagne-gold);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .activity-list {
+      padding: 12px 16px;
+    }
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: 90px 1fr 180px 105px 36px;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .activity-item:last-child { border-bottom: none; }
+
+    .activity-item input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .activity-item input:focus {
+      border-color: var(--gold-border);
+      background: #fefce8;
+      outline: none;
+    }
+
+    .transit-pill {
+      background: #f0fdf4;
+      border-color: #bbf7d0 !important;
+      color: #166534;
+    }
+
+    /* ==========================================================================
+       CHECK-LIST DE EQUIPAJE (CARRY-ON + MOCHILA)
+       ========================================================================== */
+    .progress-bar-container {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 18px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--champagne-gold), #16a34a);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .checklist-box {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .checklist-box h3 {
+      font-size: 0.98rem;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy-deep);
+      cursor: pointer;
+    }
+
+    .check-row input[type="text"] {
+      flex: 1;
+      border: none;
+      font-size: 0.88rem;
+      padding: 3px 5px;
+      border-radius: 4px;
+    }
+
+    .check-row input[type="text"].checked-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       TOAST / MENSAJE FLOTANTE (SIN ALERT)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-deep);
+      color: #ffffff;
+      border-left: 4px solid var(--champagne-gold);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal de confirmación personalizado */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--rose-paris);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MÓVIL
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .title-block h1 { font-size: 1.25rem; }
+      .activity-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        background: #f8fafc;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+      }
+      .tab-btn { padding: 9px 12px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN TIPO EXCEL -->
+  <header class="hero-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div class="title-block">
+          <h1>🗼 París & <span class="gold">Disneyland París</span> 2026–2027</h1>
+          <p class="subtitle">28 Dic 2026 – 7 Ene 2027 • 4 Viajeros (Grupo de 3 + 1 Adulto Aparte) • Solo Carry-On & Mochila</p>
+        </div>
+        <div class="status-controls">
+          <div class="rate-box" title="Tasa de conversión estimada para calcular todo en Dólares">
+            <span>💱 1 € EUR =</span>
+            <input type="number" id="exchangeRateInput" step="0.01" min="0.5" max="2.5" value="1.08" />
+            <span>$ USD</span>
+          </div>
+          <div class="quick-converter-box" title="Conversor rápido de bolsillo para precios en tiendas o restaurantes de París">
+            <span>🧮 €</span>
+            <input type="number" id="quickEurInput" step="0.5" min="0" value="10" />
+            <span>=</span>
+            <span class="quick-converter-result" id="quickUsdOutput">$10.80 USD</span>
+          </div>
+          <div class="save-badge" id="saveIndicator">
+            <span>💾 Guardado automático</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS ESTILO HOJA DE CÁLCULO -->
+      <nav class="excel-tabs-bar" id="excelTabsBar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-resumen">📊 Resumen & Vuelos</button>
+        <button type="button" class="tab-btn" data-tab="tab-presupuesto">📑 Presupuesto (Excel)</button>
+        <button type="button" class="tab-btn" data-tab="tab-itinerario">🗺️ Itinerario & Tren/Bus</button>
+        <button type="button" class="tab-btn" data-tab="tab-checklist">🎒 Check-List Carry-On</button>
+        <button type="button" class="tab-btn" data-tab="tab-respaldo">💾 Exportar & Respaldo</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ======================================================================
+         PESTAÑA 1: RESUMEN EJECUTIVO, VUELOS Y HOSPEDAJE
+         ====================================================================== -->
+    <section id="tab-resumen" class="tab-panel active">
+      
+      <!-- TARJETAS KPI DE PRESUPUESTO EN TIEMPO REAL (USD PROTAGONISTA) -->
+      <div class="kpi-grid">
+        <div class="kpi-card gold-accent">
+          <div class="kpi-label">Presupuesto Total del Viaje</div>
+          <div class="kpi-value" id="kpiTotalUsd">$0.00 USD</div>
+          <div class="kpi-sub" id="kpiTotalEur">Equivalente: €0.00 EUR (Pagado + Pendiente)</div>
+        </div>
+        <div class="kpi-card green-accent">
+          <div class="kpi-label">Falta por Llevar vs. Ya Pagado</div>
+          <div class="kpi-value" id="kpiPendingUsd">$0.00 USD</div>
+          <div class="kpi-sub" id="kpiPaidSummary">Pendiente (€0.00) | Ya pagado: $0.00 USD</div>
+        </div>
+        <div class="kpi-card rose-accent">
+          <div class="kpi-label">👨‍👩‍👧 Grupo de 3 (2 Adultos + Hija)</div>
+          <div class="kpi-value" id="kpiGroup3Total">$0.00 USD</div>
+          <div class="kpi-sub" id="kpiGroup3Sub">Falta por llevar: $0.00 USD (€0.00)</div>
+        </div>
+        <div class="kpi-card blue-accent">
+          <div class="kpi-label">🧑 1 Adulto Aparte</div>
+          <div class="kpi-value" id="kpiAdult1Total">$0.00 USD</div>
+          <div class="kpi-sub" id="kpiAdult1Sub">Falta por llevar: $0.00 USD (€0.00)</div>
+        </div>
+      </div>
+
+      <!-- VUELOS UNITED AIRLINES -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">✈️ Itinerario de Vuelos – United Airlines (Haz clic en cualquier texto para editar)</h2>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">⚠️ Escala en EE. UU. (EWR): Tener ESTA/Visa vigente y recoger/rechequear si aplica</span>
+        </div>
+        <div class="cards-2col">
+          <!-- VUELOS DE IDA -->
+          <div class="booking-card">
+            <div class="booking-card-header">
+              <span>🛫 IDA: Panamá (PTY) → París (CDG)</span>
+              <span>28 – 29 Dic 2026</span>
+            </div>
+            <div class="booking-card-body">
+              <div class="flight-row">
+                <div>
+                  <span class="flight-badge">UA727</span>
+                  <strong class="editable-field" contenteditable="true" data-note="flight1">Lun 28 Dic 2026 • 10:00 AM → 03:16 PM</strong>
+                  <div style="color: var(--text-muted); font-size: 0.82rem;" class="editable-field" contenteditable="true">Panamá City (PTY) → Newark / New York (EWR)</div>
+                </div>
+              </div>
+              <div style="background: #fffbeb; padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; color: #92400e; margin: 4px 0;">
+                ⏱️ <strong>Escala en Newark (EWR): 2h 49m</strong> — Migración EE. UU. (Solo carry-on agiliza conexión).
+              </div>
+              <div class="flight-row">
+                <div>
+                  <span class="flight-badge">UA57</span>
+                  <strong class="editable-field" contenteditable="true">Lun 28 Dic 06:05 PM → Mar 29 Dic 07:25 AM</strong>
+                  <div style="color: var(--text-muted); font-size: 0.82rem;" class="editable-field" contenteditable="true">Newark (EWR) → París Charles de Gaulle (CDG)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VUELOS DE REGRESO -->
+          <div class="booking-card">
+            <div class="booking-card-header">
+              <span>🛬 REGRESO: París (CDG) → Panamá (PTY)</span>
+              <span>Jue 7 Ene 2027</span>
+            </div>
+            <div class="booking-card-body">
+              <div class="flight-row">
+                <div>
+                  <span class="flight-badge">UA56</span>
+                  <strong class="editable-field" contenteditable="true">Jue 7 Ene 2027 • 09:25 AM → 11:50 AM</strong>
+                  <div style="color: var(--text-muted); font-size: 0.82rem;" class="editable-field" contenteditable="true">París (CDG) → Newark / New York (EWR) (Salir de Disney ~06:00 AM)</div>
+                </div>
+              </div>
+              <div style="background: #fffbeb; padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; color: #92400e; margin: 4px 0;">
+                ⏱️ <strong>Escala en Newark (EWR): 2h 55m</strong> — Migración y aduana EE. UU. antes de abordar a PTY.
+              </div>
+              <div class="flight-row">
+                <div>
+                  <span class="flight-badge">UA1021</span>
+                  <strong class="editable-field" contenteditable="true">Jue 7 Ene 2027 • 02:45 PM → 08:02 PM</strong>
+                  <div style="color: var(--text-muted); font-size: 0.82rem;" class="editable-field" contenteditable="true">Newark (EWR) → Panamá City (PTY)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOSPEDAJE CONFIRMADO -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🏨 Alojamientos Confirmados (Editables)</h2>
+        </div>
+        <div class="cards-2col">
+          <!-- HOTEL 1 -->
+          <div class="booking-card">
+            <div class="booking-card-header">
+              <span>🗼 1. Hotel Star Of Life (París / Courbevoie)</span>
+              <span>6 Noches</span>
+            </div>
+            <div class="booking-card-body">
+              <p><strong>Check-in:</strong> <span class="editable-field" contenteditable="true">Mar 29 Dic 2026 (ETA 3:00 PM — dejar maletas temprano)</span></p>
+              <p><strong>Check-out:</strong> <span class="editable-field" contenteditable="true">Lun 4 Ene 2027 (Traslado en RER A hacia Disneyland)</span></p>
+              <p><strong>Referencia:</strong> <span class="editable-field" contenteditable="true">BBE26082522032962</span></p>
+              <p><strong>Habitación:</strong> <span class="editable-field" contenteditable="true">Apartamento 1 habitación + salón con balcón (3 adultos, 1 menor)</span></p>
+              <p style="margin-top: 6px; color: var(--success-text); font-weight: 700;" id="hotel1UsdSummary">✅ Pagado: $919.90 USD (€851.76 EUR)</p>
+            </div>
+          </div>
+
+          <!-- HOTEL 2 -->
+          <div class="booking-card">
+            <div class="booking-card-header disney-theme">
+              <span>🦸‍♂️ 2. Disney Hotel New York – The Art of Marvel</span>
+              <span>3 Noches / 4 Días</span>
+            </div>
+            <div class="booking-card-body">
+              <p><strong>Check-in:</strong> <span class="editable-field" contenteditable="true">Lun 4 Ene 2027 (Extra Magic Time desde el día 1)</span></p>
+              <p><strong>Check-out:</strong> <span class="editable-field" contenteditable="true">Jue 7 Ene 2027 (Salida temprano 06:00 AM hacia CDG)</span></p>
+              <p><strong>Reserva N°:</strong> <span class="editable-field" contenteditable="true">35789969</span></p>
+              <p><strong>Incluye:</strong> <span class="editable-field" contenteditable="true">4 días de entradas a los 2 Parques Disney (4 huéspedes)</span></p>
+              <p style="margin-top: 6px; color: var(--success-text); font-weight: 700;">✅ Balance total pagado (Puedes anotar el monto en la pestaña Presupuesto)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: PRESUPUESTO ESTILO EXCEL (INTERACTIVO)
+         ====================================================================== -->
+    <section id="tab-presupuesto" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📑 Hoja de Presupuesto y Gastos (Moneda Principal: $ USD)</h2>
+            <p style="font-size: 0.83rem; color: var(--text-muted);">
+              Ingresa montos en <strong>$ USD</strong> o <strong>€ EUR</strong>. Todo se convierte automáticamente a <strong>$ USD</strong> y se divide entre <strong>Grupo de 3 (75%)</strong> y <strong>1 Adulto Aparte (25%)</strong> en dólares.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-gold" id="btnAddBudgetRow">➕ Agregar Fila de Gasto</button>
+            <button type="button" class="btn btn-outline" id="btnExportBudgetCsvTop">📥 Descargar Excel (CSV)</button>
+          </div>
+        </div>
+
+        <!-- BARRA DE FILTROS -->
+        <div class="excel-toolbar">
+          <div class="filter-group">
+            <label style="font-size: 0.82rem; font-weight: 700;">🔍 Filtrar:</label>
+            <select id="filterCategory">
+              <option value="ALL">Todas las Categorías</option>
+              <option value="Vuelos">✈️ Vuelos</option>
+              <option value="Hospedaje">🏨 Hospedaje</option>
+              <option value="Transporte">🚆 Transporte (Tren/Bus/Navigo)</option>
+              <option value="Entradas">🎟️ Entradas & Tours</option>
+              <option value="Comidas">🥐 Comidas & Supermercado</option>
+              <option value="Compras">🛍️ Compras & Otros</option>
+            </select>
+
+            <select id="filterStatus">
+              <option value="ALL">Todos los Estados</option>
+              <option value="Pagado">✅ Ya Pagado</option>
+              <option value="Pendiente">⏳ Pendiente por Pagar</option>
+            </select>
+
+            <input type="text" id="filterSearch" placeholder="Buscar concepto..." />
+          </div>
+        </div>
+
+        <!-- BARRA DE FILTROS -->
+        <div class="excel-toolbar">
+          <div class="filter-group">
+            <label style="font-size: 0.82rem; font-weight: 700;">🔍 Filtrar:</label>
+            <select id="filterCategory" onchange="renderBudgetTable()">
+              <option value="ALL">Todas las Categorías</option>
+              <option value="Vuelos">✈️ Vuelos</option>
+              <option value="Hospedaje">🏨 Hospedaje</option>
+              <option value="Transporte">🚆 Transporte (Tren/Bus/Navigo)</option>
+              <option value="Entradas">🎟️ Entradas & Tours</option>
+              <option value="Comidas">🥐 Comidas & Supermercado</option>
+              <option value="Compras">🛍️ Compras & Otros</option>
+            </select>
+
+            <select id="filterStatus" onchange="renderBudgetTable()">
+              <option value="ALL">Todos los Estados</option>
+              <option value="Pagado">✅ Ya Pagado</option>
+              <option value="Pendiente">⏳ Pendiente por Pagar</option>
+            </select>
+
+            <input type="text" id="filterSearch" placeholder="Buscar concepto..." oninput="renderBudgetTable()" />
+          </div>
+
+          <div style="font-size: 0.82rem; color: var(--navy-deep); font-weight: 600;">
+            💡 Tip: Usa Tab o Enter para moverte entre celdas.
+          </div>
+        </div>
+
+        <!-- TABLA EXCEL -->
+        <div class="excel-wrapper">
+          <table class="excel-table" id="budgetTable">
+            <thead>
+              <tr>
+                <th style="width: 135px;">Categoría</th>
+                <th style="min-width: 235px;">Concepto / Descripción</th>
+                <th style="width: 110px;">Estado</th>
+                <th style="width: 80px;">Moneda</th>
+                <th style="width: 105px;">Monto Orig.</th>
+                <th style="width: 110px; background: #fef9c3;">Total ($ USD)</th>
+                <th style="width: 100px;">Ref. (€ EUR)</th>
+                <th style="width: 155px;">División Gasto</th>
+                <th style="width: 110px;">Grupo 3 ($)</th>
+                <th style="width: 110px;">1 Adulto ($)</th>
+                <th style="width: 45px; text-align: center;">🗑️</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody">
+              <!-- Filas generadas por JS -->
+            </tbody>
+            <tfoot id="budgetTableFoot">
+              <!-- Totales generados por JS -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: ITINERARIO DÍA POR DÍA + RUTAS DE TREN/BUS Y PRECIOS
+         ====================================================================== -->
+    <section id="tab-itinerario" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🗺️ Itinerario París & Disneyland + Trayectos en Tren / Bus</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">
+              Ingresa los costos de trayectos locales en <strong>€ EUR</strong> y mira al instante su conversión a <strong>$ USD</strong>.
+            </p>
+          </div>
+          <div style="background: var(--gold-light); border: 1px solid var(--gold-border); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; color: #92400e;">
+            🚆 Total Traslados Puntuales: <span id="itineraryTransitTotal">$0.00 USD (€0.00)</span>
+          </div>
+        </div>
+
+        <div id="itineraryContainer">
+          <!-- Tarjetas de días generadas dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4: CHECK-LIST CARRY-ON + MOCHILA Y DOCUMENTOS
+         ====================================================================== -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎒 Check-List Inteligente (Solo Equipaje de Mano + Mochila)</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">
+              Optimizado para invierno en París/Disneyland (0°C a 8°C) viajando ligero sin maleta documentada.
+            </p>
+          </div>
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--navy-deep);" id="checklistProgressText">
+            0% Completado (0/0)
+          </div>
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="checklistProgressBar"></div>
+        </div>
+
+        <div class="checklist-grid" id="checklistContainer">
+          <!-- Categorías de checklist generadas dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 5: EXPORTAR, IMPORTAR Y RESPALDO
+         ====================================================================== -->
+    <section id="tab-respaldo" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">💾 Sincronización, Respaldo y Exportación</h2>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 16px;">
+          Todos los cambios que hagas se guardan automáticamente en este dispositivo. Si deseas pasar tu plan actualizado a otro celular o computadora, descarga el archivo de respaldo y cárgalo en el otro dispositivo.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+          <button type="button" class="btn btn-gold" id="btnExportBudgetCsv">📊 Exportar Presupuesto a Excel (.CSV)</button>
+          <button type="button" class="btn btn-disney" id="btnExportItineraryCsv">🗺️ Exportar Itinerario a Excel (.CSV)</button>
+          <button type="button" class="btn btn-primary" id="btnExportJson">⬇️ Descargar Respaldo Completo (.JSON)</button>
+          <label class="btn btn-outline" style="cursor: pointer;">
+            ⬆️ Cargar Respaldo (.JSON)
+            <input type="file" id="importJsonInput" accept=".json" style="display: none;" />
+          </label>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-light); padding-top: 18px;">
+          <h3 style="font-size: 0.95rem; color: #b91c1c; margin-bottom: 8px;">⚠️ Zona de Reinicio</h3>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px;">
+            Si deseas borrar tus ediciones y volver a los datos originales pre-cargados del viaje:
+          </p>
+          <button type="button" class="btn btn-danger" id="btnOpenResetModal">🔄 Restaurar Datos Originales de Fábrica</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="toast">Cambios guardados</div>
+
+  <!-- MODAL DE CONFIRMACIÓN (SIN ALERT/CONFIRM NATIVO) -->
+  <div id="resetModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 8px; color: var(--navy-deep);">¿Restaurar datos originales?</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
+        Se perderán los cambios manuales que no hayas exportado en un respaldo JSON. ¿Deseas continuar?
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-outline" id="btnCancelReset">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmReset">Sí, restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DATOS INICIALES PRE-CARGADOS (100% EDITABLES)
+       ========================================================================== */
+    const STORAGE_KEY = "paris_disney_trip_2026_v1";
+
+    const DEFAULT_DATA = {
+      exchangeRate: 1.08, // 1 EUR = 1.08 USD
+      budget: [
+        { id: 1, category: "Vuelos", desc: "Vuelos United Airlines PTY-EWR-CDG (4 pax - Anotar total en USD)", status: "Pagado", currency: "USD", amount: 0, split: "proportional" },
+        { id: 2, category: "Hospedaje", desc: "Hotel Star Of Life Courbevoie (29 Dic - 4 Ene, 6 noches)", status: "Pagado", currency: "EUR", amount: 851.76, split: "proportional" },
+        { id: 3, category: "Hospedaje", desc: "Disney Hotel New York Art of Marvel + 4d Parques (Anotar total)", status: "Pagado", currency: "USD", amount: 0, split: "proportional" },
+        { id: 4, category: "Transporte", desc: "4 Tarjetas Navigo Découverte + Pase Semanal Zonas 1-5 (€36.60 c/u)", status: "Pendiente", currency: "EUR", amount: 146.40, split: "proportional" },
+        { id: 5, category: "Transporte", desc: "Boleto RER B Aeropuerto CDG → París (Mar 29 Dic, 4 pax x €11.80)", status: "Pendiente", currency: "EUR", amount: 47.20, split: "proportional" },
+        { id: 6, category: "Transporte", desc: "Comidas / Snacks escala Aeropuerto Newark EWR (Ida y Vuelta)", status: "Pendiente", currency: "USD", amount: 120.00, split: "proportional" },
+        { id: 7, category: "Entradas", desc: "Torre Eiffel (Ascensor 2do piso / Cima - 4 pax estimado)", status: "Pendiente", currency: "EUR", amount: 118.00, split: "proportional" },
+        { id: 8, category: "Entradas", desc: "Museo del Louvre (3 adultos x €22 + hija 15 años gratis)", status: "Pendiente", currency: "EUR", amount: 66.00, split: "proportional" },
+        { id: 9, category: "Entradas", desc: "Paseo en barco por el Sena - Bateaux Parisiens (4 pax)", status: "Pendiente", currency: "EUR", amount: 64.00, split: "proportional" },
+        { id: 10, category: "Entradas", desc: "Arco del Triunfo Subida Mirador (3 adultos x €16 + menor gratis)", status: "Pendiente", currency: "EUR", amount: 48.00, split: "proportional" },
+        { id: 11, category: "Comidas", desc: "Comidas y supermercado en París (6 días x €120/día grupo)", status: "Pendiente", currency: "EUR", amount: 720.00, split: "proportional" },
+        { id: 12, category: "Comidas", desc: "Comidas y snacks en Disneyland París (4 días x €145/día)", status: "Pendiente", currency: "EUR", amount: 580.00, split: "proportional" },
+        { id: 13, category: "Transporte", desc: "Traslado privado / Uber XL madrugador Disney → CDG (Jue 7 Ene 6AM)", status: "Pendiente", currency: "EUR", amount: 85.00, split: "proportional" },
+        { id: 14, category: "Compras", desc: "Souvenirs, orejas Disney, recuerdos y fondo imprevistos (USD)", status: "Pendiente", currency: "USD", amount: 350.00, split: "proportional" }
+      ],
+      itinerary: [
+        {
+          id: "day-1",
+          date: "Lun 28 Dic 2026",
+          title: "Salida de Panamá y Escala en Newark (EE. UU.)",
+          theme: "paris-day",
+          items: [
+            { id: 101, time: "07:30 AM", place: "Llegada Aeropuerto Tocumen (PTY) - Solo Carry-On", transit: "Taxi / Traslado PTY", cost: 0 },
+            { id: 102, time: "10:00 AM", place: "Vuelo UA727 PTY → Newark (EWR) (Llega 3:16 PM)", transit: "Avión United", cost: 0 },
+            { id: 103, time: "06:05 PM", place: "Vuelo UA57 Newark (EWR) → París (CDG) (Noche a bordo)", transit: "Avión United", cost: 0 }
+          ]
+        },
+        {
+          id: "day-2",
+          date: "Mar 29 Dic 2026",
+          title: "Llegada a París, Check-in Star Of Life y Campos Elíseos",
+          theme: "paris-day",
+          items: [
+            { id: 201, time: "07:25 AM", place: "Aterrizaje París CDG + Comprar tarjetas Navigo en estación", transit: "RER B → Châtelet + RER A → La Défense", cost: 47.20 },
+            { id: 202, time: "10:30 AM", place: "Dejar maletas en Hotel Star Of Life (Courbevoie)", transit: "Bus 175 / Caminata", cost: 0 },
+            { id: 203, time: "03:00 PM", place: "Check-in oficial + Paseo Arco del Triunfo y Campos Elíseos", transit: "Metro Línea 1 (La Défense → Charles de Gaulle Étoile)", cost: 0 }
+          ]
+        },
+        {
+          id: "day-3",
+          date: "Mié 30 Dic 2026",
+          title: "Torre Eiffel, Trocadéro y Crucero por el Río Sena",
+          theme: "paris-day",
+          items: [
+            { id: 301, time: "09:30 AM", place: "Mirador de Trocadéro (Mejores fotos con la Torre Eiffel)", transit: "RER A + Metro Línea 6 → Trocadéro", cost: 0 },
+            { id: 302, time: "11:30 AM", place: "Subida a la Torre Eiffel + Campo de Marte", transit: "A pie cruzando Pont d'Iéna", cost: 0 },
+            { id: 303, time: "05:30 PM", place: "Crucero nocturno por el Sena (Bateaux Parisiens iluminado)", transit: "Muelle junto a Torre Eiffel", cost: 0 }
+          ]
+        },
+        {
+          id: "day-4",
+          date: "Jue 31 Dic 2026",
+          title: "Museo del Louvre, Jardín de las Tullerías y Fin de Año",
+          theme: "paris-day",
+          items: [
+            { id: 401, time: "09:30 AM", place: "Museo del Louvre (Mona Lisa, Venus de Milo, Pirámide)", transit: "Metro Línea 1 → Palais Royal Musée du Louvre", cost: 0 },
+            { id: 402, time: "02:30 PM", place: "Jardín de las Tullerías, Plaza de la Concordia y Ópera Garnier", transit: "A pie / Bus 68", cost: 0 },
+            { id: 403, time: "08:30 PM", place: "Cena especial de Fin de Año y celebración (Campos Elíseos / Apartamento)", transit: "Metro Línea 1 / RER A", cost: 0 }
+          ]
+        },
+        {
+          id: "day-5",
+          date: "Vie 1 Ene 2027",
+          title: "Montmartre, Basílica del Sacré-Cœur y Muro de los Te Amo",
+          theme: "paris-day",
+          items: [
+            { id: 501, time: "11:00 AM", place: "Barrio bohemio de Montmartre y Place du Tertre (Pintores)", transit: "Metro Línea 1 + Línea 12 → Abbesses", cost: 0 },
+            { id: 502, time: "01:30 PM", place: "Basílica del Sacré-Cœur (Vistas panorámicas de París)", transit: "Funicular de Montmartre (Incluido en Navigo)", cost: 0 },
+            { id: 503, time: "05:00 PM", place: "Parada foto exterior Moulin Rouge y regreso tranquilo", transit: "Metro Línea 2 → Blanche", cost: 0 }
+          ]
+        },
+        {
+          id: "day-6",
+          date: "Sáb 2 Ene 2027",
+          title: "Notre-Dame, Barrio Latino, Panteón y Galerías Lafayette",
+          theme: "paris-day",
+          items: [
+            { id: 601, time: "10:00 AM", place: "Catedral de Notre-Dame (exterior/interior) y Sainte-Chapelle", transit: "RER A → Châtelet-Les Halles", cost: 0 },
+            { id: 602, time: "01:30 PM", place: "Almuerzo en Barrio Latino y Jardines de Luxemburgo", transit: "A pie / Bus 21", cost: 0 },
+            { id: 603, time: "05:00 PM", place: "Cúpula y terraza gratuita de Galerías Lafayette Haussmann", transit: "RER A → Auber", cost: 0 }
+          ]
+        },
+        {
+          id: "day-7",
+          date: "Dom 3 Ene 2027",
+          title: "Día Flexible: Palacio de Versalles o Compras/Museos",
+          theme: "paris-day",
+          items: [
+            { id: 701, time: "09:30 AM", place: "Opción A: Palacio de Versalles y Jardines / Opción B: Museo d'Orsay", transit: "Tren Transilien L (La Défense → Versailles Rive Droite)", cost: 0 },
+            { id: 702, time: "06:00 PM", place: "Preparar maletas carry-on para mudanza a Disneyland", transit: "Regreso a Courbevoie", cost: 0 }
+          ]
+        },
+        {
+          id: "day-8",
+          date: "Lun 4 Ene 2027",
+          title: "¡Mudanza a Disneyland París! Hotel New York & Parque",
+          theme: "disney-day",
+          items: [
+            { id: 801, time: "08:00 AM", place: "Check-out Star Of Life y traslado directo en tren a Disney", transit: "RER A directo (La Défense → Marne-la-Vallée/Chessy)", cost: 0 },
+            { id: 802, time: "09:30 AM", place: "Registro en Disney Hotel New York – The Art of Marvel (guardar equipaje)", transit: "Bus gratuito Disney / A pie por Disney Village", cost: 0 },
+            { id: 803, time: "10:30 AM", place: "Día 1 de Parques: Parque Disneyland (Castillo de la Bella Durmiente)", transit: "A pie (5 min)", cost: 0 }
+          ]
+        },
+        {
+          id: "day-9",
+          date: "Mar 5 Ene 2027",
+          title: "Disneyland París – Día 2 (Extra Magic Time + Marvel)",
+          theme: "disney-day",
+          items: [
+            { id: 901, time: "08:30 AM", place: "Extra Magic Time (Entrada 1h antes por hospedarse en hotel Disney)", transit: "A pie", cost: 0 },
+            { id: 902, time: "11:00 AM", place: "Walt Disney Studios Park: Avengers Campus (Spider-Man, Flight Force)", transit: "A pie", cost: 0 },
+            { id: 903, time: "08:00 PM", place: "Show nocturno de fuegos artificiales y drones en el Castillo", transit: "A pie", cost: 0 }
+          ]
+        },
+        {
+          id: "day-10",
+          date: "Mié 6 Ene 2027",
+          title: "Disneyland París – Día 3 (Atracciones Favoritas & Fotos Marvel)",
+          theme: "disney-day",
+          items: [
+            { id: 1001, time: "08:30 AM", place: "Sesión de fotos Super Hero Station en Hotel New York + Parques", transit: "A pie", cost: 0 },
+            { id: 1002, time: "04:00 PM", place: "Desfile Disney Stars on Parade y compras en Disney Village", transit: "A pie", cost: 0 },
+            { id: 1003, time: "09:00 PM", place: "Dejar carry-on y mochilas listas para salir temprano", transit: "Hotel New York", cost: 0 }
+          ]
+        },
+        {
+          id: "day-11",
+          date: "Jue 7 Ene 2027",
+          title: "Regreso Disneyland → Aeropuerto CDG → Newark → Panamá",
+          theme: "disney-day",
+          items: [
+            { id: 1101, time: "06:00 AM", place: "Check-out Express Hotel New York y traslado al Aeropuerto CDG", transit: "Uber XL / Van privada (o Tren TGV 10 min si hay horario)", cost: 0 },
+            { id: 1102, time: "09:25 AM", place: "Vuelo UA56 París (CDG) → Newark (EWR) (Llega 11:50 AM)", transit: "Avión United", cost: 0 },
+            { id: 1103, time: "02:45 PM", place: "Vuelo UA1021 Newark (EWR) → Panamá (PTY) (Llega 08:02 PM)", transit: "Avión United", cost: 0 }
+          ]
+        }
+      ],
+      checklist: [
+        {
+          id: "chk-docs",
+          title: "📄 Documentos & Reservas (En Mochila)",
+          items: [
+            { id: 1, text: "Pasaportes vigentes de los 4 viajeros (+6 meses validez)", done: false },
+            { id: 2, text: "Autorización ESTA / Visas EE. UU. aprobadas para escala en Newark (EWR)", done: false },
+            { id: 3, text: "Confirmación impresa/PDF Hotel Star Of Life (Ref: BBE26082522032962)", done: true },
+            { id: 4, text: "Confirmación Disneyland Hotel New York (Booking N° 35789969) + App Disney", done: true },
+            { id: 5, text: "Pases de abordar United Airlines + Seguro de viaje internacional", done: false },
+            { id: 6, text: "4 Fotos tamaño carnet (2.5 x 3 cm) para pegar en tarjetas Navigo Découverte", done: false }
+          ]
+        },
+        {
+          id: "chk-clothes",
+          title: "🧥 Ropa Invierno Carry-On (Capas 0°C – 8°C)",
+          items: [
+            { id: 7, text: "Abrigo térmico impermeable o plumas ligero (llevar puesto en avión)", done: false },
+            { id: 8, text: "3 camisetas térmicas interiores (primera capa que no ocupa espacio)", done: false },
+            { id: 9, text: "3–4 suéteres / polar ligeros (usar cubos de compresión en carry-on)", done: false },
+            { id: 10, text: "3 pantalones cómodos (jeans / térmicos) + ropa interior para 6 días", done: false },
+            { id: 11, text: "Calzado impermeable y ultra cómodo ya amoldado (caminar 15k pasos/día)", done: false },
+            { id: 12, text: "Gorro de lana, bufanda y guantes táctiles (indispensables en Disney)", done: false }
+          ]
+        },
+        {
+          id: "chk-tech",
+          title: "🔌 Electrónica & Normas Carry-On",
+          items: [
+            { id: 13, text: "2–3 Adaptadores de enchufe europeo (Tipo C / E de dos clavijas redondas)", done: false },
+            { id: 14, text: "Batería portátil (Power Bank) en mochila (prohibido en maleta facturada)", done: false },
+            { id: 15, text: "Bolsa transparente 1 Litro para líquidos (máx. 100 ml por envase)", done: false },
+            { id: 16, text: "eSIM Europa / Roaming activado para usar Google Maps y App RATP/Disney", done: false },
+            { id: 17, text: "Candados TSA para carry-on y mochilas antirrobo en metro", done: false }
+          ]
+        },
+        {
+          id: "chk-money",
+          title: "💳 Dinero, Salud & Extras",
+          items: [
+            { id: 18, text: "Tarjetas de crédito/débito sin comisión internacional avisadas al banco", done: false },
+            { id: 19, text: "Efectivo en Euros (€150–€200 en billetes pequeños) y Dólares para escala EWR", done: false },
+            { id: 20, text: "Botiquín básico (analgésicos, antigripal, curitas para ampollas)", done: false },
+            { id: 21, text: "Termo vacío para rellenar agua potable gratis en fuentes de París/Disney", done: false }
+          ]
+        }
+      ]
+    };
+
+    let appState = loadState();
+    let memoryFallbackStorage = null;
+
+    function loadState() {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        if (memoryFallbackStorage) {
+          return JSON.parse(memoryFallbackStorage);
+        }
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState(showFeedback = true) {
+      const serialized = JSON.stringify(appState);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {
+        memoryFallbackStorage = serialized;
+      }
+      updateAllCalculations();
+      if (showFeedback) {
+        showToast("💾 Guardado automático");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN ENTRE PESTAÑAS (DELEGACIÓN DE EVENTOS ROBUSTA)
+       ========================================================================== */
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll(".tab-panel");
+      const buttons = document.querySelectorAll(".tab-btn");
+
+      panels.forEach(panel => {
+        if (panel.id === tabId) {
+          panel.classList.add("active");
+        } else {
+          panel.classList.remove("active");
+        }
+      });
+
+      buttons.forEach(btn => {
+        if (btn.getAttribute("data-tab") === tabId) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    /* ==========================================================================
+       LÓGICA DE PRESUPUESTO (TABLA EXCEL + CÁLCULO EN USD PROTAGONISTA)
+       ========================================================================== */
+    const exchangeInput = document.getElementById("exchangeRateInput");
+    exchangeInput.value = appState.exchangeRate || 1.08;
+    exchangeInput.addEventListener("input", () => {
+      const val = parseFloat(exchangeInput.value);
+      if (val > 0) {
+        appState.exchangeRate = val;
+        updateQuickConverter();
+        renderBudgetTable();
+        renderItinerary();
+        saveState(true);
+      }
+    });
+
+    function updateQuickConverter() {
+      const rate = appState.exchangeRate || 1.08;
+      const eurVal = parseFloat(document.getElementById("quickEurInput").value) || 0;
+      const usdVal = eurVal * rate;
+      document.getElementById("quickUsdOutput").textContent = `$${usdVal.toFixed(2)} USD`;
+    }
+
+    function calculateRowAmounts(row) {
+      const rate = appState.exchangeRate || 1.08;
+      const raw = parseFloat(row.amount) || 0;
+      const eur = row.currency === "EUR" ? raw : raw / rate;
+      const usd = row.currency === "USD" ? raw : raw * rate;
+
+      let group3Usd = 0;
+      let adult1Usd = 0;
+
+      if (row.split === "proportional") {
+        group3Usd = usd * 0.75; // 3 de 4 personas
+        adult1Usd = usd * 0.25; // 1 de 4 personas
+      } else if (row.split === "group3") {
+        group3Usd = usd;
+        adult1Usd = 0;
+      } else if (row.split === "adult1") {
+        group3Usd = 0;
+        adult1Usd = usd;
+      } else if (row.split === "50_50") {
+        group3Usd = usd * 0.5;
+        adult1Usd = usd * 0.5;
+      }
+
+      return { eur, usd, group3Usd, adult1Usd };
+    }
+
+    function renderBudgetTable() {
+      const tbody = document.getElementById("budgetTableBody");
+      const tfoot = document.getElementById("budgetTableFoot");
+
+      const catFilter = document.getElementById("filterCategory").value;
+      const statusFilter = document.getElementById("filterStatus").value;
+      const searchFilter = document.getElementById("filterSearch").value.toLowerCase().trim();
+
+      tbody.innerHTML = "";
+
+      let sumEur = 0, sumUsd = 0, sumGroup3 = 0, sumAdult1 = 0;
+
+      appState.budget.forEach((row) => {
+        if (catFilter !== "ALL" && row.category !== catFilter) return;
+        if (statusFilter !== "ALL" && row.status !== statusFilter) return;
+        if (searchFilter && !row.desc.toLowerCase().includes(searchFilter)) return;
+
+        const calc = calculateRowAmounts(row);
+        sumEur += calc.eur;
+        sumUsd += calc.usd;
+        sumGroup3 += calc.group3Usd;
+        sumAdult1 += calc.adult1Usd;
+
+        const tr = document.createElement("tr");
+        const statusClass = row.status === "Pagado" ? "status-select-pagado" : "status-select-pendiente";
+
+        tr.innerHTML = `
+          <td>
+            <select data-id="${row.id}" data-field="category">
+              <option value="Vuelos" ${row.category === "Vuelos" ? "selected" : ""}>✈️ Vuelos</option>
+              <option value="Hospedaje" ${row.category === "Hospedaje" ? "selected" : ""}>🏨 Hospedaje</option>
+              <option value="Transporte" ${row.category === "Transporte" ? "selected" : ""}>🚆 Transporte</option>
+              <option value="Entradas" ${row.category === "Entradas" ? "selected" : ""}>🎟️ Entradas</option>
+              <option value="Comidas" ${row.category === "Comidas" ? "selected" : ""}>🥐 Comidas</option>
+              <option value="Compras" ${row.category === "Compras" ? "selected" : ""}>🛍️ Compras</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" value="${escapeHtml(row.desc)}" data-id="${row.id}" data-field="desc" />
+          </td>
+          <td>
+            <select class="${statusClass}" data-id="${row.id}" data-field="status">
+              <option value="Pagado" ${row.status === "Pagado" ? "selected" : ""}>✅ Pagado</option>
+              <option value="Pendiente" ${row.status === "Pendiente" ? "selected" : ""}>⏳ Pendiente</option>
+            </select>
+          </td>
+          <td>
+            <select data-id="${row.id}" data-field="currency">
+              <option value="USD" ${row.currency === "USD" ? "selected" : ""}>USD ($)</option>
+              <option value="EUR" ${row.currency === "EUR" ? "selected" : ""}>EUR (€)</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" step="0.01" min="0" class="num-input" value="${row.amount}" data-id="${row.id}" data-field="amount" />
+          </td>
+          <td class="cell-readonly" style="background: #fefce8; color: var(--navy-deep); font-weight: 800;">$${calc.usd.toFixed(2)}</td>
+          <td class="cell-readonly" style="color: var(--text-muted);">€${calc.eur.toFixed(2)}</td>
+          <td>
+            <select data-id="${row.id}" data-field="split">
+              <option value="proportional" ${row.split === "proportional" ? "selected" : ""}>3 vs 1 (75% / 25%)</option>
+              <option value="group3" ${row.split === "group3" ? "selected" : ""}>Solo Grupo de 3 (100%)</option>
+              <option value="adult1" ${row.split === "adult1" ? "selected" : ""}>Solo 1 Adulto (100%)</option>
+              <option value="50_50" ${row.split === "50_50" ? "selected" : ""}>Mitad y Mitad (50/50)</option>
+            </select>
+          </td>
+          <td class="cell-readonly" style="color: #be123c;">$${calc.group3Usd.toFixed(2)}</td>
+          <td class="cell-readonly" style="color: #1d4ed8;">$${calc.adult1Usd.toFixed(2)}</td>
+          <td style="text-align: center;">
+            <button type="button" class="btn btn-danger" title="Eliminar fila" data-action="delete-budget" data-id="${row.id}">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="5">TOTAL FILTRADO EN TABLA (${tbody.children.length} conceptos)</td>
+          <td style="color: #fde047;">$${sumUsd.toFixed(2)}</td>
+          <td>€${sumEur.toFixed(2)}</td>
+          <td style="text-align: center;">Subtotales USD →</td>
+          <td style="color: #fda4af;">$${sumGroup3.toFixed(2)}</td>
+          <td style="color: #93c5fd;">$${sumAdult1.toFixed(2)}</td>
+          <td></td>
+        </tr>
+      `;
+
+      updateAllCalculations();
+    }
+
+    function updateBudgetField(id, field, value) {
+      const item = appState.budget.find(r => r.id === id);
+      if (item) {
+        item[field] = value;
+        renderBudgetTable();
+        saveState(true);
+      }
+    }
+
+    function addBudgetRow() {
+      const newId = Date.now();
+      appState.budget.push({
+        id: newId,
+        category: "Transporte",
+        desc: "Nuevo gasto / trayecto...",
+        status: "Pendiente",
+        currency: "USD",
+        amount: 0,
+        split: "proportional"
+      });
+      renderBudgetTable();
+      saveState(true);
+    }
+
+    function deleteBudgetRow(id) {
+      appState.budget = appState.budget.filter(r => r.id !== id);
+      renderBudgetTable();
+      saveState(true);
+    }
+
+    function updateAllCalculations() {
+      const rate = appState.exchangeRate || 1.08;
+      let totalUsd = 0, totalEur = 0, paidUsd = 0, pendingUsd = 0, pendingEur = 0;
+      let group3TotalUsd = 0, group3PendingUsd = 0;
+      let adult1TotalUsd = 0, adult1PendingUsd = 0;
+
+      appState.budget.forEach(row => {
+        const calc = calculateRowAmounts(row);
+        totalUsd += calc.usd;
+        totalEur += calc.eur;
+        group3TotalUsd += calc.group3Usd;
+        adult1TotalUsd += calc.adult1Usd;
+
+        if (row.status === "Pagado") {
+          paidUsd += calc.usd;
+        } else {
+          pendingUsd += calc.usd;
+          pendingEur += calc.eur;
+          group3PendingUsd += calc.group3Usd;
+          adult1PendingUsd += calc.adult1Usd;
+        }
+      });
+
+      document.getElementById("kpiTotalUsd").textContent = `$${totalUsd.toFixed(2)} USD`;
+      document.getElementById("kpiTotalEur").textContent = `Equivalente: €${totalEur.toFixed(2)} EUR (Pagado + Pendiente)`;
+
+      document.getElementById("kpiPendingUsd").textContent = `$${pendingUsd.toFixed(2)} USD`;
+      document.getElementById("kpiPaidSummary").textContent = `Pendiente (€${pendingEur.toFixed(2)}) | Ya pagado: $${paidUsd.toFixed(2)} USD`;
+
+      document.getElementById("kpiGroup3Total").textContent = `$${group3TotalUsd.toFixed(2)} USD`;
+      document.getElementById("kpiGroup3Sub").textContent = `Falta por llevar: $${group3PendingUsd.toFixed(2)} USD (€${(group3PendingUsd / rate).toFixed(2)})`;
+
+      document.getElementById("kpiAdult1Total").textContent = `$${adult1TotalUsd.toFixed(2)} USD`;
+      document.getElementById("kpiAdult1Sub").textContent = `Falta por llevar: $${adult1PendingUsd.toFixed(2)} USD (€${(adult1PendingUsd / rate).toFixed(2)})`;
+
+      const hotel1El = document.getElementById("hotel1UsdSummary");
+      if (hotel1El) {
+        hotel1El.textContent = `✅ Pagado: $${(851.76 * rate).toFixed(2)} USD (€851.76 EUR)`;
+      }
+    }
+
+    /* ==========================================================================
+       ITINERARIO DÍA POR DÍA Y RUTAS DE TREN / BUS
+       ========================================================================== */
+    function renderItinerary() {
+      const container = document.getElementById("itineraryContainer");
+      container.innerHTML = "";
+      const rate = appState.exchangeRate || 1.08;
+      let totalTransitEur = 0;
+
+      appState.itinerary.forEach(day => {
+        const dayDiv = document.createElement("div");
+        dayDiv.className = "day-card";
+
+        let itemsHtml = "";
+        day.items.forEach(act => {
+          const eurCost = parseFloat(act.cost) || 0;
+          const usdCost = eurCost * rate;
+          totalTransitEur += eurCost;
+          itemsHtml += `
+            <div class="activity-item">
+              <input type="text" value="${escapeHtml(act.time)}" placeholder="Hora" data-day="${day.id}" data-item="${act.id}" data-field="time" />
+              <input type="text" value="${escapeHtml(act.place)}" placeholder="Lugar emblemático / actividad" data-day="${day.id}" data-item="${act.id}" data-field="place" />
+              <input type="text" class="transit-pill" value="${escapeHtml(act.transit)}" placeholder="Ruta Tren/RER/Bus" data-day="${day.id}" data-item="${act.id}" data-field="transit" />
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <input type="number" step="0.1" min="0" value="${act.cost}" title="Costo local en Euros (€)" data-day="${day.id}" data-item="${act.id}" data-field="cost" />
+                <span style="font-size: 0.72rem; font-weight: 700; color: #166534; text-align: right;">≈ $${usdCost.toFixed(2)} USD</span>
+              </div>
+              <button type="button" class="btn btn-danger" title="Borrar actividad" data-action="delete-itinerary-item" data-day="${day.id}" data-item="${act.id}">✕</button>
+            </div>
+          `;
+        });
+
+        dayDiv.innerHTML = `
+          <div class="day-header ${day.theme}">
+            <div class="day-title-group">
+              <span class="day-date-badge">${escapeHtml(day.date)}</span>
+              <strong class="editable-field" contenteditable="true" data-day="${day.id}" data-action="edit-day-title">${escapeHtml(day.title)}</strong>
+            </div>
+            <button type="button" class="btn btn-outline" style="font-size: 0.78rem; padding: 5px 10px;" data-action="add-itinerary-item" data-day="${day.id}">➕ Agregar parada/tren</button>
+          </div>
+          <div class="activity-list">
+            <div style="display: grid; grid-template-columns: 90px 1fr 180px 105px 36px; gap: 10px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding-bottom: 4px;">
+              <span>HORA</span>
+              <span>LUGAR EMBLEMÁTICO / ACTIVIDAD</span>
+              <span>🚆 RUTA TREN / BUS</span>
+              <span>PRECIO (€ → $)</span>
+              <span></span>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+        container.appendChild(dayDiv);
+      });
+
+      const totalTransitUsd = totalTransitEur * rate;
+      document.getElementById("itineraryTransitTotal").textContent = `$${totalTransitUsd.toFixed(2)} USD (€${totalTransitEur.toFixed(2)})`;
+    }
+
+    function updateDayTitle(dayId, newTitle) {
+      const day = appState.itinerary.find(d => d.id === dayId);
+      if (day && newTitle.trim()) {
+        day.title = newTitle.trim();
+        saveState(true);
+      }
+    }
+
+    function updateItineraryItem(dayId, itemId, field, value) {
+      const day = appState.itinerary.find(d => d.id === dayId);
+      if (!day) return;
+      const item = day.items.find(i => i.id === itemId);
+      if (item) {
+        item[field] = value;
+        renderItinerary();
+        saveState(true);
+      }
+    }
+
+    function addItineraryItem(dayId) {
+      const day = appState.itinerary.find(d => d.id === dayId);
+      if (day) {
+        day.items.push({
+          id: Date.now(),
+          time: "03:00 PM",
+          place: "Nuevo lugar por visitar...",
+          transit: "Metro / Bus...",
+          cost: 0
+        });
+        renderItinerary();
+        saveState(true);
+      }
+    }
+
+    function deleteItineraryItem(dayId, itemId) {
+      const day = appState.itinerary.find(d => d.id === dayId);
+      if (day) {
+        day.items = day.items.filter(i => i.id !== itemId);
+        renderItinerary();
+        saveState(true);
+      }
+    }
+
+    /* ==========================================================================
+       CHECK-LIST DE EQUIPAJE (CARRY-ON + MOCHILA)
+       ========================================================================== */
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+
+      let totalItems = 0;
+      let completedItems = 0;
+
+      appState.checklist.forEach(cat => {
+        const box = document.createElement("div");
+        box.className = "checklist-box";
+
+        let listHtml = "";
+        cat.items.forEach(item => {
+          totalItems++;
+          if (item.done) completedItems++;
+
+          listHtml += `
+            <div class="check-row">
+              <input type="checkbox" ${item.done ? "checked" : ""} data-cat="${cat.id}" data-item="${item.id}" data-action="toggle-check" />
+              <input type="text" class="${item.done ? "checked-text" : ""}" value="${escapeHtml(item.text)}" data-cat="${cat.id}" data-item="${item.id}" data-action="edit-check" />
+              <button type="button" class="btn btn-danger" style="padding: 2px 6px;" data-cat="${cat.id}" data-item="${item.id}" data-action="delete-check">✕</button>
+            </div>
+          `;
+        });
+
+        box.innerHTML = `
+          <h3>
+            <span>${escapeHtml(cat.title)}</span>
+            <button type="button" class="btn btn-outline" style="font-size: 0.75rem; padding: 3px 8px;" data-cat="${cat.id}" data-action="add-check">+ Ítem</button>
+          </h3>
+          <div>${listHtml}</div>
+        `;
+        container.appendChild(box);
+      });
+
+      const pct = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+      document.getElementById("checklistProgressBar").style.width = `${pct}%`;
+      document.getElementById("checklistProgressText").textContent = `${pct}% Completado (${completedItems}/${totalItems})`;
+    }
+
+    function toggleCheckItem(catId, itemId) {
+      const cat = appState.checklist.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (item) {
+        item.done = !item.done;
+        renderChecklist();
+        saveState(true);
+      }
+    }
+
+    function editCheckItem(catId, itemId, newText) {
+      const cat = appState.checklist.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (item) {
+        item.text = newText;
+        saveState(true);
+      }
+    }
+
+    function addCheckItem(catId) {
+      const cat = appState.checklist.find(c => c.id === catId);
+      if (cat) {
+        cat.items.push({ id: Date.now(), text: "Nuevo artículo...", done: false });
+        renderChecklist();
+        saveState(true);
+      }
+    }
+
+    function deleteCheckItem(catId, itemId) {
+      const cat = appState.checklist.find(c => c.id === catId);
+      if (cat) {
+        cat.items = cat.items.filter(i => i.id !== itemId);
+        renderChecklist();
+        saveState(true);
+      }
+    }
+
+    /* ==========================================================================
+       EXPORTAR A EXCEL (CSV) Y RESPALDO JSON
+       ========================================================================== */
+    function exportBudgetCSV() {
+      let csv = "\uFEFFCategoría;Concepto;Estado;Moneda Original;Monto Original;Total USD;Equivalente EUR;Regla División;Grupo de 3 (USD);1 Adulto Aparte (USD)\n";
+      appState.budget.forEach(row => {
+        const calc = calculateRowAmounts(row);
+        csv += `"${row.category}";"${row.desc.replace(/"/g, '""')}";"${row.status}";"${row.currency}";${row.amount};${calc.usd.toFixed(2)};${calc.eur.toFixed(2)};"${row.split}";${calc.group3Usd.toFixed(2)};${calc.adult1Usd.toFixed(2)}\n`;
+      });
+      downloadFile(csv, "Presupuesto_Paris_Disneyland_2026_USD.csv", "text/csv;charset=utf-8;");
+      showToast("📊 Presupuesto en USD exportado para Excel");
+    }
+
+    function exportItineraryCSV() {
+      const rate = appState.exchangeRate || 1.08;
+      let csv = "\uFEFFFecha;Título del Día;Hora;Lugar / Actividad;Ruta Tren / Bus;Precio Trayecto (EUR);Equivalente (USD)\n";
+      appState.itinerary.forEach(day => {
+        day.items.forEach(act => {
+          const eur = parseFloat(act.cost) || 0;
+          csv += `"${day.date}";"${day.title.replace(/"/g, '""')}";"${act.time}";"${act.place.replace(/"/g, '""')}";"${act.transit.replace(/"/g, '""')}";${eur.toFixed(2)};${(eur * rate).toFixed(2)}\n`;
+        });
+      });
+      downloadFile(csv, "Itinerario_Paris_Disneyland_2026_USD.csv", "text/csv;charset=utf-8;");
+      showToast("🗺️ Itinerario exportado para Excel");
+    }
+
+    function exportJSONBackup() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      downloadFile(jsonStr, "Respaldo_Viaje_Paris_Disney.json", "application/json");
+      showToast("⬇️ Respaldo JSON descargado");
+    }
+
+    function importJSONBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.budget && parsed.itinerary && parsed.checklist) {
+            appState = parsed;
+            exchangeInput.value = appState.exchangeRate || 1.08;
+            renderAll();
+            saveState(false);
+            showToast("✅ Respaldo cargado exitosamente");
+          } else {
+            showToast("❌ Archivo JSON no válido");
+          }
+        } catch (err) {
+          showToast("❌ Error al leer el archivo");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadFile(content, fileName, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.remove("open");
+    }
+
+    function confirmResetData() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      exchangeInput.value = appState.exchangeRate;
+      updateQuickConverter();
+      renderAll();
+      saveState(false);
+      closeResetModal();
+      showToast("🔄 Datos restaurados a valores iniciales");
+    }
+
+    function escapeHtml(text) {
+      if (typeof text !== "string") return text;
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      updateQuickConverter();
+      renderBudgetTable();
+      renderItinerary();
+      renderChecklist();
+    }
+
+    function bindEvents() {
+      // 1. Navegación de pestañas por delegación
+      const tabsBar = document.getElementById("excelTabsBar");
+      if (tabsBar) {
+        tabsBar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn && btn.dataset.tab) {
+            switchTab(btn.dataset.tab);
+          }
+        });
+      }
+
+      // 2. Conversor rápido en el encabezado
+      const quickEur = document.getElementById("quickEurInput");
+      if (quickEur) {
+        quickEur.addEventListener("input", updateQuickConverter);
+      }
+
+      // 3. Controles y tabla de presupuesto (delegación)
+      document.getElementById("btnAddBudgetRow")?.addEventListener("click", addBudgetRow);
+      document.getElementById("btnExportBudgetCsvTop")?.addEventListener("click", exportBudgetCSV);
+      document.getElementById("filterCategory")?.addEventListener("change", renderBudgetTable);
+      document.getElementById("filterStatus")?.addEventListener("change", renderBudgetTable);
+      document.getElementById("filterSearch")?.addEventListener("input", renderBudgetTable);
+
+      const budgetBody = document.getElementById("budgetTableBody");
+      if (budgetBody) {
+        budgetBody.addEventListener("change", (e) => {
+          const el = e.target;
+          const id = Number(el.dataset.id);
+          const field = el.dataset.field;
+          if (!id || !field) return;
+          const val = field === "amount" ? (parseFloat(el.value) || 0) : el.value;
+          updateBudgetField(id, field, val);
+        });
+
+        budgetBody.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action='delete-budget']");
+          if (btn) {
+            deleteBudgetRow(Number(btn.dataset.id));
+          }
+        });
+      }
+
+      // 4. Itinerario (delegación)
+      const itineraryContainer = document.getElementById("itineraryContainer");
+      if (itineraryContainer) {
+        itineraryContainer.addEventListener("change", (e) => {
+          const el = e.target;
+          const dayId = el.dataset.day;
+          const itemId = Number(el.dataset.item);
+          const field = el.dataset.field;
+          if (!dayId || !itemId || !field) return;
+          const val = field === "cost" ? (parseFloat(el.value) || 0) : el.value;
+          updateItineraryItem(dayId, itemId, field, val);
+        });
+
+        itineraryContainer.addEventListener("click", (e) => {
+          const addBtn = e.target.closest("[data-action='add-itinerary-item']");
+          if (addBtn) {
+            addItineraryItem(addBtn.dataset.day);
+            return;
+          }
+          const delBtn = e.target.closest("[data-action='delete-itinerary-item']");
+          if (delBtn) {
+            deleteItineraryItem(delBtn.dataset.day, Number(delBtn.dataset.item));
+          }
+        });
+
+        itineraryContainer.addEventListener("blur", (e) => {
+          const titleEl = e.target.closest("[data-action='edit-day-title']");
+          if (titleEl) {
+            updateDayTitle(titleEl.dataset.day, titleEl.textContent);
+          }
+        }, true);
+      }
+
+      // 5. Checklist (delegación)
+      const checklistContainer = document.getElementById("checklistContainer");
+      if (checklistContainer) {
+        checklistContainer.addEventListener("change", (e) => {
+          const el = e.target;
+          const action = el.dataset.action;
+          const catId = el.dataset.cat;
+          const itemId = Number(el.dataset.item);
+          if (action === "toggle-check") {
+            toggleCheckItem(catId, itemId);
+          } else if (action === "edit-check") {
+            editCheckItem(catId, itemId, el.value);
+          }
+        });
+
+        checklistContainer.addEventListener("click", (e) => {
+          const addBtn = e.target.closest("[data-action='add-check']");
+          if (addBtn) {
+            addCheckItem(addBtn.dataset.cat);
+            return;
+          }
+          const delBtn = e.target.closest("[data-action='delete-check']");
+          if (delBtn) {
+            deleteCheckItem(delBtn.dataset.cat, Number(delBtn.dataset.item));
+          }
+        });
+      }
+
+      // 6. Exportación, respaldo y modal de reinicio
+      document.getElementById("btnExportBudgetCsv")?.addEventListener("click", exportBudgetCSV);
+      document.getElementById("btnExportItineraryCsv")?.addEventListener("click", exportItineraryCSV);
+      document.getElementById("btnExportJson")?.addEventListener("click", exportJSONBackup);
+      document.getElementById("importJsonInput")?.addEventListener("change", importJSONBackup);
+      document.getElementById("btnOpenResetModal")?.addEventListener("click", openResetModal);
+      document.getElementById("btnCancelReset")?.addEventListener("click", closeResetModal);
+      document.getElementById("btnConfirmReset")?.addEventListener("click", confirmResetData);
+    }
+
+    // Inicializar aplicación al cargar
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        bindEvents();
+        renderAll();
+      });
+    } else {
+      bindEvents();
+      renderAll();
+    }
+  </script>
+</body>
+</html>
